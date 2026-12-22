@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивная новогодняя страница Hello, World!">
+  <title>Hello, World! — Новогодняя Земля</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <span>❄</span><span>✦</span><span>❄</span><span>✧</span><span>❄</span>
+    <span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span>
+    <span>❄</span><span>✧</span><span>❄</span><span>✦</span><span>❄</span>
+  </div>
+
+  <main class="scene">
+    <p id="message" class="message" aria-live="polite"></p>
+
+    <div class="holiday-frame">
+      <svg class="holiday-decor" viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <g id="tree">
+            <path d="M0 5 L-22 35 H-11 L-29 59 H-13 L-35 88 H35 L13 59 H29 L11 35 H22 Z" fill="#176b4b" stroke="#0d513b" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M0 18 L-13 39 H-5 L-19 61 H-7 L-22 81 H22 L7 61 H19 L5 39 H13 Z" fill="#27875b"/>
+            <rect x="-5" y="86" width="10" height="15" rx="2" fill="#98613b"/>
+            <circle cx="-10" cy="47" r="4" fill="#ffcf4a"/><circle cx="11" cy="65" r="4" fill="#e84d61"/>
+            <circle cx="2" cy="29" r="4" fill="#65d8ff"/>
+            <path d="M0 -3 L-6 7 H6 Z" fill="#ffd45c"/>
+          </g>
+        </defs>
+        <!-- Гирлянда огибает Землю, не закрывая её -->
+        <path class="garland-wire" d="M72 178 C120 55 380 55 428 178" />
+        <path class="garland-wire lower-wire" d="M74 322 C135 440 365 440 426 322" />
+        <g class="bulbs">
+          <circle cx="105" cy="118" r="7"/><circle cx="151" cy="88" r="7"/>
+          <circle cx="202" cy="72" r="7"/><circle cx="250" cy="68" r="7"/>
+          <circle cx="298" cy="72" r="7"/><circle cx="349" cy="88" r="7"/>
+          <circle cx="395" cy="118" r="7"/>
+          <circle cx="108" cy="380" r="7"/><circle cx="160" cy="412" r="7"/>
+          <circle cx="215" cy="429" r="7"/><circle cx="285" cy="429" r="7"/>
+          <circle cx="340" cy="412" r="7"/><circle cx="392" cy="380" r="7"/>
+        </g>
+        <use href="#tree" x="65" y="195" transform="rotate(-15 65 245) scale(.78)"/>
+        <use href="#tree" x="435" y="195" transform="rotate(15 435 245) scale(.78)"/>
+        <use href="#tree" x="105" y="330" transform="rotate(-25 105 380) scale(.62)"/>
+        <use href="#tree" x="395" y="330" transform="rotate(25 395 380) scale(.62)"/>
+      </svg>
+
+      <button class="earth-button" id="earthButton" type="button" aria-label="Нажми на Землю">
+        <span class="earth" aria-hidden="true">
+          <svg class="continents" viewBox="0 0 220 220" aria-hidden="true">
+            <path d="M38 61 53 43 76 37 88 47 83 61 96 72 88 88 73 91 68 111 53 119 42 103 29 94 31 76Z" />
+            <path d="M91 119 108 112 123 124 128 143 119 160 114 185 102 176 98 154 87 139Z" />
+            <path d="M119 49 139 37 164 43 179 57 173 72 156 76 151 92 135 89 125 76Z" />
+            <path d="M145 99 163 91 183 103 187 122 173 137 158 130 147 115Z" />
+            <path d="m178 151 12 4 5 13-9 10-12-8Z" />
+          </svg>
+          <span class="shine"></span>
+        </span>
+      </button>
+
+      <button class="hello-button" id="helloButton" type="button">Hello, World!</button>
+    </div>
+
+    <p class="hint">Нажми на Землю или на надпись</p>
+  </main>
+</body>
+</html>

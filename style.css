@@ -1,0 +1,208 @@
+* { box-sizing: border-box; }
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #17365b;
+  background: #d9f1f7;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, #ffffff 0%, #e8faff 34%, #ccecf5 72%, #a9dce9 100%);
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  padding: 48px 14px 28px;
+}
+
+.holiday-frame {
+  position: relative;
+  width: min(94vw, 470px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.holiday-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 0;
+  filter: drop-shadow(0 3px 4px #174c5030);
+}
+
+.garland-wire {
+  fill: none;
+  stroke: #176b4b;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 5;
+}
+
+.lower-wire { stroke: #25845c; }
+
+.bulbs circle {
+  fill: #ffcf4a;
+  stroke: #fff5c7;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #ffd65c);
+  animation: twinkle 1.5s ease-in-out infinite alternate;
+}
+.bulbs circle:nth-child(3n) { fill: #f05b70; animation-delay: .4s; }
+.bulbs circle:nth-child(3n + 1) { fill: #64d9ff; animation-delay: .8s; }
+
+.earth-button, .hello-button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.earth-button {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  aspect-ratio: 1;
+  padding: 0;
+  filter: drop-shadow(0 18px 22px #286d8b55);
+}
+
+.earth {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, #ffffffaa 0 3%, transparent 20%),
+    radial-gradient(circle at 35% 30%, #8ee4ff 0%, #28a9df 42%, #0870b6 72%, #064477 100%);
+  box-shadow: inset -20px -18px 35px #002f5c88, inset 12px 10px 24px #ffffff77, 0 0 0 5px #ffffffb8;
+  animation: spin 18s linear infinite;
+}
+
+.continents {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  fill: #72c77a;
+  stroke: #368b55;
+  stroke-width: 2;
+  filter: drop-shadow(1px 2px 1px #164c4c66);
+}
+
+.shine {
+  position: absolute;
+  width: 38%;
+  height: 70%;
+  left: 10%;
+  top: 8%;
+  border-radius: 50%;
+  transform: rotate(28deg);
+  background: linear-gradient(90deg, #fff8, transparent);
+  filter: blur(7px);
+}
+
+.hello-button {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 51%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  padding: 5px 0;
+  color: #e000a2;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 800;
+  text-shadow: 0 0 5px #fff, 0 0 13px #ff71d5;
+  white-space: nowrap;
+}
+.hello-button:hover { scale: 1.04; }
+
+.message {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  text-align: center;
+  color: #1757a6;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: bold;
+  text-shadow: 0 2px 8px #fff;
+}
+
+.hint {
+  margin: 0;
+  color: #42677d;
+  font-size: .95rem;
+  text-align: center;
+}
+
+.snow {
+  position: fixed;
+  inset: -30px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  color: #fff;
+  text-shadow: 0 0 8px #6abbdc;
+}
+.snow span {
+  position: absolute;
+  top: -30px;
+  left: calc(var(--x, 5) * 1%);
+  font-size: var(--size, 17px);
+  opacity: .8;
+  animation: snowfall var(--duration, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.snow span:nth-child(1) { --x: 4; --size: 19px; --duration: 11s; }
+.snow span:nth-child(2) { --x: 12; --size: 12px; --duration: 14s; --delay: -5s; }
+.snow span:nth-child(3) { --x: 21; --size: 22px; --duration: 13s; --delay: -2s; }
+.snow span:nth-child(4) { --x: 29; --size: 13px; --duration: 10s; --delay: -7s; }
+.snow span:nth-child(5) { --x: 38; --size: 18px; --duration: 15s; --delay: -3s; }
+.snow span:nth-child(6) { --x: 47; --size: 12px; --duration: 12s; --delay: -8s; }
+.snow span:nth-child(7) { --x: 56; --size: 20px; --duration: 14s; --delay: -4s; }
+.snow span:nth-child(8) { --x: 64; --size: 13px; --duration: 11s; --delay: -1s; }
+.snow span:nth-child(9) { --x: 73; --size: 21px; --duration: 16s; --delay: -9s; }
+.snow span:nth-child(10) { --x: 81; --size: 12px; --duration: 12s; --delay: -6s; }
+.snow span:nth-child(11) { --x: 89; --size: 18px; --duration: 13s; --delay: -2s; }
+.snow span:nth-child(12) { --x: 96; --size: 14px; --duration: 15s; --delay: -10s; }
+.snow span:nth-child(13) { --x: 17; --size: 15px; --duration: 17s; --delay: -11s; }
+.snow span:nth-child(14) { --x: 68; --size: 16px; --duration: 13s; --delay: -12s; }
+.snow span:nth-child(15) { --x: 42; --size: 14px; --duration: 16s; --delay: -13s; }
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes snowfall {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); }
+  50% { transform: translate3d(28px, 55vh, 0) rotate(180deg); }
+  100% { transform: translate3d(-12px, 110vh, 0) rotate(360deg); }
+}
+@keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+@media (max-width: 480px) {
+  .scene { padding-top: 65px; }
+  .holiday-frame { width: min(96vw, 420px); }
+  .hello-button { font-size: clamp(1.8rem, 8vw, 2.7rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .earth { animation-duration: 60s; }
+  .snow span, .bulbs circle { animation: none; }
+}
